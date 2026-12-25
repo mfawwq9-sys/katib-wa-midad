@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كاتب ومِداد — مساحة للكتابة والشعر</title>
+<meta name="description" content="مساحة عربية هادئة للكتّاب والشعراء: محرر مريح للعين، عدادات كلمات، وبطاقات شعرية أنيقة جاهزة للمشاركة. يعمل أوفلاين وكتاباتك تبقى في متصفحك.">
+<meta name="theme-color" content="#14100c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icon.svg" alt="" class="brand-icon" width="42" height="42">
+    <div>
+      <div class="brand-name">كاتب ومِداد</div>
+      <div class="brand-sub">مساحة للكتابة والشعر</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="installBtn" class="btn ghost hidden" type="button">⬇ تثبيت التطبيق</button>
+    <button id="themeBtn" class="btn ghost" type="button" aria-label="تبديل الوضع الليلي والنهاري">☀️ النهاري</button>
+    <button id="newBtn" class="btn primary" type="button">✒️ كتابة جديدة</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="أقسام الموقع">
+  <button class="tab active" data-view="home" type="button">🏠 الرئيسية</button>
+  <button class="tab" data-view="library" type="button">📚 مكتبتي</button>
+  <button class="tab" data-view="editor" type="button">✍️ المحرر</button>
+  <button class="tab" data-view="studio" type="button">🎨 بطاقة شعرية</button>
+  <button class="tab" data-view="gallery" type="button">🖼️ معرضي</button>
+  <button class="tab" data-view="about" type="button">ℹ️ عن الموقع</button>
+</nav>
+
+<main>
+  <!-- ===== الرئيسية ===== -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h1>اكتب… فالحبرُ ذاكرةُ الروح</h1>
+      <p>محرر هادئ مريح للعين، مكتبة تحفظ كتاباتك في متصفحك، وبطاقات شعرية أنيقة تشاركها في واتساب والسوشيال ميديا.</p>
+      <div class="hero-actions">
+        <button class="btn primary big" id="heroNew" type="button">ابدأ كتابة جديدة</button>
+        <button class="btn big" id="heroCard" type="button">اصنع بطاقة شعرية</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <article class="card prompt-card">
+        <div class="card-head"><span class="badge">✨ محفّز اليوم</span><button class="btn small ghost" id="promptShuffle" type="button">محفّز آخر</button></div>
+        <p id="promptText" class="prompt-text"></p>
+        <button class="btn primary" id="promptWrite" type="button">اكتب عنه الآن</button>
+      </article>
+
+      <article class="card quote-card">
+        <div class="card-head"><span class="badge gold">📜 بيت اليوم</span></div>
+        <blockquote id="quoteText" class="quote-text"></blockquote>
+        <div id="quoteAuthor" class="quote-author"></div>
+        <button class="btn" id="quoteCard" type="button">حوّله إلى بطاقة</button>
+      </article>
+    </div>
+
+    <div class="grid2">
+      <article class="card">
+        <div class="card-head"><span class="badge">🎯 هدف اليوم</span><span id="streakBadge" class="badge gold"></span></div>
+        <div class="goal-row">
+          <div><strong id="todayWords">0</strong> <span class="muted">كلمة اليوم من</span>
+          <label class="inline-label">هدف <input id="goalInput" type="number" min="10" max="10000" step="10" inputmode="numeric"> كلمة</label></div>
+          <div id="goalPct" class="goal-pct">0٪</div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="تقدم هدف اليوم"><div id="goalBar"></div></div>
+        <div id="statsLine" class="muted small"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="badge">🔥 تحدي ٧ أيام</span><button class="btn small ghost" id="challengeReset" type="button">بدء من جديد</button></div>
+        <ol id="challengeList" class="challenge"></ol>
+        <div class="progress" role="progressbar" aria-label="تقدم التحدي"><div id="challengeBar"></div></div>
+        <div id="challengeMsg" class="muted small"></div>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head"><h2>أحدث كتاباتك</h2><button class="btn small" data-goto="library" type="button">كل المكتبة</button></div>
+      <div id="recentList" class="writing-list"></div>
+    </article>
+  </section>
+
+  <!-- ===== المكتبة ===== -->
+  <section id="view-library" class="view">
+    <div class="section-head">
+      <h2>📚 مكتبتي</h2>
+      <div class="head-actions">
+        <button class="btn" id="exportJson" type="button">⬇ نسخة احتياطية JSON</button>
+        <label class="btn file-btn">⬆ استيراد<input id="importJson" type="file" accept="application/json,.json" hidden></label>
+        <button class="btn" id="exportAllMd" type="button">⬇ الكل Markdown</button>
+      </div>
+    </div>
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="ابحث في العناوين والنصوص والوسوم…" aria-label="بحث في الكتابات">
+      <select id="catFilter" aria-label="تصفية حسب التصنيف">
+        <option value="">كل التصنيفات</option>
+        <option>شعر</option><option>خاطرة</option><option>قصة</option><option>مقال</option><option>يوميات</option>
+      </select>
+      <label class="check"><input type="checkbox" id="favFilter"> المفضلة فقط</label>
+    </div>
+    <p class="muted small">كتاباتك محفوظة في متصفح هذا الجهاز فقط ولا تُرفع لأي مكان. مسح بيانات المتصفح يمسحها، فصدّر نسخة احتياطية من حين لآخر.</p>
+    <div id="libraryList" class="writing-list"></div>
+    <div id="libraryEmpty" class="empty hidden">لا كتابات مطابقة. ابدأ أول نص لك من زر «كتابة جديدة».</div>
+  </section>
+
+  <!-- ===== المحرر ===== -->
+  <section id="view-editor" class="view">
+    <div class="editor-toolbar">
+      <select id="edCat" aria-label="تصنيف الكتابة">
+        <option>شعر</option><option>خاطرة</option><option>قصة</option><option>مقال</option><option>يوميات</option>
+      </select>
+      <input id="edTags" type="text" placeholder="وسوم، مفصولة بفواصل" aria-label="وسوم">
+      <span id="saveState" class="save-state" aria-live="polite">جاهز</span>
+      <div class="spacer"></div>
+      <button class="btn small ghost" id="fontMinus" type="button" aria-label="تصغير الخط">A−</button>
+      <button class="btn small ghost" id="fontPlus" type="button" aria-label="تكبير الخط">A+</button>
+      <button class="btn small ghost" id="lineBtn" type="button">تباعد الأسطر</button>
+      <button class="btn small" id="focusBtn" type="button">🎯 تركيز</button>
+      <button class="btn small" id="fullBtn" type="button">⛶ ملء الشاشة</button>
+    </div>
+    <input id="edTitle" class="ed-title" type="text" placeholder="عنوان النص…" aria-label="عنوان النص">
+    <textarea id="edBody" class="ed-body" placeholder="اكتب هنا… دع الحبر يتكلم." aria-label="نص الكتابة" spellcheck="false"></textarea>
+    <div class="counters" aria-live="off">
+      <span><strong id="cWords">0</strong> كلمة</span>
+      <span><strong id="cChars">0</strong> حرف</span>
+      <span><strong id="cCharsNoSpace">0</strong> حرف بلا مسافات</span>
+      <span><strong id="cLines">0</strong> سطر</span>
+      <span><strong id="cParas">0</strong> فقرة</span>
+      <span>زمن قراءة ≈ <strong id="cRead">0</strong> دقيقة</span>
+    </div>
+    <div class="editor-actions">
+      <button class="btn primary" id="edToCard" type="button">🎨 حوّل إلى بطاقة شعرية</button>
+      <button class="btn" id="edCopy" type="button">نسخ النص</button>
+      <button class="btn" id="edTxt" type="button">تنزيل TXT</button>
+      <button class="btn" id="edMd" type="button">تنزيل Markdown</button>
+      <button class="btn" id="edFav" type="button">☆ مفضلة</button>
+      <button class="btn" id="edPin" type="button">📌 تثبيت</button>
+      <button class="btn danger" id="edDelete" type="button">حذف</button>
+    </div>
+    <p class="muted small">تلميح: حدّد أبياتاً بعينها داخل النص ثم اضغط «حوّل إلى بطاقة» لتوليد بطاقة من التحديد فقط.</p>
+  </section>
+
+  <!-- ===== مولّد البطاقة ===== -->
+  <section id="view-studio" class="view">
+    <div class="section-head"><h2>🎨 مولّد البطاقة الشعرية</h2></div>
+    <div class="studio">
+      <div class="studio-controls card">
+        <label>النص
+          <textarea id="cardText" rows="6" placeholder="الصق أبياتك هنا…"></textarea>
+        </label>
+        <label>العنوان (اختياري)<input id="cardTitle" type="text" placeholder="عنوان القصيدة"></label>
+        <label>اسم الكاتب<input id="cardAuthor" type="text" placeholder="اسمك أو لقبك الأدبي"></label>
+        <div class="field-label">القالب</div>
+        <div class="chips" id="templateChips" role="radiogroup" aria-label="قالب البطاقة">
+          <button type="button" class="chip active" data-template="night">🌙 ليلي ذهبي</button>
+          <button type="button" class="chip" data-template="paper">📜 ورقي</button>
+          <button type="button" class="chip" data-template="nile">🌊 طبيعة ونيل</button>
+          <button type="button" class="chip" data-template="minimal">◻️ بسيط</button>
+        </div>
+        <div class="field-label">المقاس</div>
+        <div class="chips" id="sizeChips" role="radiogroup" aria-label="مقاس البطاقة">
+          <button type="button" class="chip active" data-size="1080x1080">مربع 1080×1080</button>
+          <button type="button" class="chip" data-size="1080x1350">منشور 1080×1350</button>
+          <button type="button" class="chip" data-size="1080x1920">ستوري 1080×1920</button>
+        </div>
+        <div class="row2">
+          <label>الخط
+            <select id="cardFont">
+              <option value="Amiri">أميري — كلاسيكي</option>
+              <option value="Aref Ruqaa">عارف رقعة — خط الرقعة</option>
+              <option value="Cairo">القاهرة — عصري</option>
+              <option value="Tajawal">تجول — نظيف</option>
+            </select>
+          </label>
+          <label>المحاذاة
+            <select id="cardAlign">
+              <option value="center">وسط</option>
+              <option value="right">يمين</option>
+            </select>
+          </label>
+        </div>
+        <label>حجم الخط <span id="cardFontSizeVal" class="muted"></span>
+          <input id="cardFontSize" type="range" min="28" max="110" step="2" value="58">
+        </label>
+        <label class="check"><input type="checkbox" id="cardAutoFit" checked> تصغير تلقائي حتى لا يُقصّ النص</label>
+        <div id="cardWarn" class="warn hidden" role="alert"></div>
+        <div class="studio-actions">
+          <button class="btn primary big" id="cardDownload" type="button">⬇ تنزيل PNG</button>
+          <button class="btn big" id="cardShare" type="button">مشاركة</button>
+          <button class="btn big" id="cardSave" type="button">حفظ في معرضي</button>
+        </div>
+      </div>
+      <div class="studio-preview card">
+        <div class="card-head"><span class="badge">معاينة حية</span><span id="cardDims" class="muted small"></span></div>
+        <canvas id="cardCanvas" width="1080" height="1080" aria-label="معاينة البطاقة الشعرية"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== المعرض ===== -->
+  <section id="view-gallery" class="view">
+    <div class="section-head"><h2>🖼️ معرض بطاقاتي</h2></div>
+    <p class="muted small">بطاقاتك المحفوظة محلياً في هذا المتصفح (آخر ٢٤ بطاقة).</p>
+    <div id="galleryGrid" class="gallery-grid"></div>
+    <div id="galleryEmpty" class="empty hidden">لا بطاقات محفوظة بعد. اصنع أول بطاقة من قسم «بطاقة شعرية».</div>
+  </section>
+
+  <!-- ===== عن الموقع ===== -->
+  <section id="view-about" class="view">
+    <article class="card about">
+      <h2>عن «كاتب ومِداد»</h2>
+      <p>مساحة عربية هادئة للكتّاب والشعراء: محرر مريح للعين بوضع ليلي ونهاري، عدادات كلمات وأحرف، مكتبة منظمة بالتصنيفات والوسوم، ومولّد بطاقات شعرية يحوّل أبياتك إلى صورة أنيقة بخط عربي جميل جاهزة لواتساب وإنستغرام والستوري.</p>
+      <h3>خصوصيتك</h3>
+      <p>لا حسابات، لا تتبّع، لا تحليلات. كتاباتك وبطاقاتك تُحفظ في متصفح جهازك فقط (localStorage) ولا تُرفع إلى أي خادم. لذلك: مسح بيانات المتصفح أو تغيير الجهاز يمسحها — صدّر نسخة احتياطية JSON من مكتبتك من حين لآخر.</p>
+      <h3>يعمل أوفلاين</h3>
+      <p>بعد أول زيارة، يعمل الموقع دون إنترنت ويمكن تثبيته كتطبيق على شاشتك الرئيسية. الخطوط العربية تُحمّل من Google Fonts عند توفر الشبكة، وعند انقطاعها يستخدم الموقع خطوط جهازك العربية.</p>
+      <h3>ما الذي يجعله حياً؟</h3>
+      <ul>
+        <li>محفّز كتابة جديد كل يوم من بنك محفزات عربي.</li>
+        <li>بيت اليوم من التراث العربي.</li>
+        <li>تحدي كتابة ٧ أيام وهدف كلمات يومي وسلسلة أيام متتالية.</li>
+        <li>معرض بطاقاتك المحفوظة.</li>
+      </ul>
+      <p class="muted">صُنع بحب للكلمة العربية. اكتب كل يوم، ولو سطراً واحداً.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">كاتب ومِداد — كتاباتك ملكك، تبقى في جهازك. ✒️</footer>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
