@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لدودي — ورد بنفسجي</title>
-<meta name="description" content="صفحة ورد بنفسجية صغيرة، اتعملت خصيصاً لدودي">
+<meta name="description" content="صفحة ورد بنفسجية صغيرة، ص من أجل دودي">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -37,15 +37,15 @@ h1,h2,.ruqaa{font-family:'Aref Ruqaa',serif}
 .amiri{font-family:'Amiri',serif}
 .rose-ic{width:54px;height:54px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 /* ---------- login ---------- */
-#login{min-height:92vh;display:flex;align-items:center;justify-content:center}
+#login{min-height:92vh;display:flex;align-items:center;justify-content:center;padding-top:54px}
 .login-card{
-  width:100%;max-width:420px;text-align:center;padding:42px 30px 34px;border-radius:28px;
+  position:relative;width:100%;max-width:420px;text-align:center;padding:58px 30px 34px;border-radius:28px;
   background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
   border:1px solid rgba(201,167,235,.45);backdrop-filter:blur(14px);
   box-shadow:0 30px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
 }
-.login-card .roses-row{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
-.login-card .roses-row svg{width:38px;height:38px}
+.crown-wrap{position:absolute;top:-52px;left:50%;transform:translateX(-50%);width:168px;z-index:3;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:crownFloat 3.6s ease-in-out infinite}
+@keyframes crownFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-1deg)}50%{transform:translateX(-50%) translateY(-6px) rotate(1deg)}}
 .login-card h1{font-size:2.5rem;line-height:1.3;color:#fff}
 .login-card h1 .name{color:var(--lav)}
 .login-card p{color:var(--muted);margin:8px 0 24px;font-size:1.02rem;line-height:1.9}
@@ -195,19 +195,49 @@ footer{text-align:center;color:#a98cc9;margin-top:48px;font-size:.95rem;line-hei
   <!-- ===== تسجيل الدخول ===== -->
   <section id="login">
     <div class="login-card" id="loginCard">
-      <div class="roses-row">
-        <svg style="color:#e58ac0"><use href="#rose"/></svg>
-        <svg style="color:#a55eea"><use href="#rose"/></svg>
-        <svg style="color:#f3e9ff"><use href="#rose"/></svg>
-        <svg style="color:#c94f8c"><use href="#rose"/></svg>
-        <svg style="color:#8b46c7"><use href="#rose"/></svg>
+      <div class="crown-wrap" aria-hidden="true">
+        <svg viewBox="0 0 220 118" role="img" aria-label="تاج">
+          <defs>
+            <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#e8c37a"/><stop offset="1" stop-color="#b9822e"/>
+            </linearGradient>
+            <linearGradient id="crownBand" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8b46c7"/><stop offset=".5" stop-color="#c94f8c"/><stop offset="1" stop-color="#6d28a8"/>
+            </linearGradient>
+          </defs>
+          <!-- زينة جانبية -->
+          <g fill="#e9dcfa">
+            <path d="M14 58 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5z"/>
+            <path d="M206 58 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5z"/>
+            <circle cx="28" cy="38" r="3"/><circle cx="192" cy="38" r="3"/>
+            <circle cx="38" cy="84" r="2.4" opacity=".8"/><circle cx="182" cy="84" r="2.4" opacity=".8"/>
+          </g>
+          <path d="M30 92 C52 104 78 110 110 110 C142 110 168 104 190 92" fill="none" stroke="#c9a7eb" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+          <!-- التاج -->
+          <path d="M48 88 L38 34 L76 60 L110 18 L144 60 L182 34 L172 88 Z" fill="url(#crownGold)" stroke="#8a5a17" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M52 80 L46 46 L76 66 L110 32 L144 66 L174 46 L168 80 Z" fill="#fff3c4" opacity=".35"/>
+          <circle cx="38" cy="30" r="8" fill="url(#crownGold)" stroke="#8a5a17" stroke-width="2"/>
+          <circle cx="110" cy="14" r="9" fill="url(#crownGold)" stroke="#8a5a17" stroke-width="2"/>
+          <circle cx="182" cy="30" r="8" fill="url(#crownGold)" stroke="#8a5a17" stroke-width="2"/>
+          <circle cx="38" cy="30" r="3.2" fill="#e58ac0"/><circle cx="110" cy="14" r="3.8" fill="#a55eea"/><circle cx="182" cy="30" r="3.2" fill="#e58ac0"/>
+          <!-- جواهر -->
+          <path d="M110 52 l13 16 -13 18 -13 -18z" fill="#8b46c7" stroke="#f3e9ff" stroke-width="2"/>
+          <path d="M110 52 l13 16 h-26z" fill="#c9a7eb"/>
+          <circle cx="72" cy="74" r="7" fill="#c94f8c" stroke="#ffe9a8" stroke-width="2"/>
+          <circle cx="148" cy="74" r="7" fill="#c94f8c" stroke="#ffe9a8" stroke-width="2"/>
+          <!-- قاعدة التاج -->
+          <rect x="44" y="86" width="132" height="18" rx="9" fill="url(#crownBand)" stroke="#e8c37a" stroke-width="2.5"/>
+          <circle cx="66" cy="95" r="3.4" fill="#ffe9a8"/><circle cx="88" cy="95" r="3.4" fill="#f3e9ff"/>
+          <circle cx="110" cy="95" r="4" fill="#ffe9a8"/><circle cx="132" cy="95" r="3.4" fill="#f3e9ff"/>
+          <circle cx="154" cy="95" r="3.4" fill="#ffe9a8"/>
+        </svg>
       </div>
       <h1>صفحة صغيرة<br>لـ<span class="name">دودي</span></h1>
       <p>ورا الباب دا ورد بنفسجي وكلام جميل،<br>اتعمل خصيصاً ليك إنتِ.</p>
       <input type="password" id="pass" placeholder="كلمة السر" autocomplete="off">
       <button class="btn" id="enterBtn">افتحي الباب 🌸</button>
       <div class="err" id="err">الكلمة دي ما هي... جرّبي تاني يا وردة</div>
-      <div class="hint">تلميح صغير: كلمة السر قريبة منك شديد...</div>
+      <div class="hint">تلميح صغير: اسم أو لقب شخص عزيز عليكي... يا ترى حتعرفيه؟ 😉</div>
     </div>
   </section>
 
@@ -307,9 +337,10 @@ footer{text-align:center;color:#a98cc9;margin-top:48px;font-size:.95rem;line-hei
 
       <div class="final">
         <h3>كلمة أخيرة</h3>
-        <p>يا دودي، الصفحة دي صغيرة، بس الكلام الفيها صادق.<br>
-        خليك دايماً زي الورد البنفسجي: هادية، رقيقة،<br>
-        وحضورك بيخلي الدنيا أجمل من غير ما تتكلمي.</p>
+        <p>يا دودي، الصفحة دي مهما كبرت، ما بتسع جمال حضورك.<br>
+        إنتِ الوردة البتتفتح من غير ضجة، وتخلي كل الحولها يزهر.<br>
+        ربنا يحفظ ضحكتك، ويجعل أيامك هادية ومضيئة،<br>
+        وتفضلي دايماً زي البنفسج: رقيقة في مظهرك، عظيمة في أثرك.</p>
       </div>
 
       <div class="center">
@@ -318,7 +349,7 @@ footer{text-align:center;color:#a98cc9;margin-top:48px;font-size:.95rem;line-hei
     </section>
 
     <footer>
-      اتعملت خصيصاً لدودي 🌸<br>
+      ص من أجل دودي 🌸<br>
       ورد بنفسجي وكلام جميل، وبس.
     </footer>
   </main>
@@ -351,7 +382,7 @@ footer{text-align:center;color:#a98cc9;margin-top:48px;font-size:.95rem;line-hei
       err=document.getElementById("err"),
       card=document.getElementById("loginCard");
   function tryEnter(){
-    if(pass.value.trim()==="دودي"){
+    if(pass.value.trim()==="بودي"){
       document.getElementById("login").style.display="none";
       document.getElementById("app").classList.add("show");
       window.scrollTo(0,0);
