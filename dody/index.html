@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لدودي — ورد بنفسجي</title>
+<meta name="description" content="صفحة ورد بنفسجية صغيرة، اتعملت خصيصاً لدودي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#2a1042; --violet:#6d28a8; --violet2:#8b46c7; --lav:#c9a7eb;
+  --lilac:#e9dcfa; --pink:#e58ac0; --rose:#c94f8c; --gold:#e8c37a;
+  --ink:#f6efff; --muted:#d8c6f2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(201,79,140,.35), transparent 60%),
+    radial-gradient(800px 700px at 0% 20%, rgba(139,70,199,.45), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(109,40,168,.5), transparent 60%),
+    linear-gradient(160deg,#1d0a30 0%,var(--deep) 45%,#3b1660 100%);
+  background-attachment:fixed;
+}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-40px;border-radius:80% 0 80% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translateY(-40px) translateX(0) rotate(0deg)}
+  50%{transform:translateY(55vh) translateX(40px) rotate(200deg)}
+  100%{transform:translateY(110vh) translateX(-20px) rotate(380deg)}
+}
+.wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:24px 18px 60px}
+h1,h2,.ruqaa{font-family:'Aref Ruqaa',serif}
+.amiri{font-family:'Amiri',serif}
+.rose-ic{width:54px;height:54px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+/* ---------- login ---------- */
+#login{min-height:92vh;display:flex;align-items:center;justify-content:center}
+.login-card{
+  width:100%;max-width:420px;text-align:center;padding:42px 30px 34px;border-radius:28px;
+  background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid rgba(201,167,235,.45);backdrop-filter:blur(14px);
+  box-shadow:0 30px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.login-card .roses-row{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.login-card .roses-row svg{width:38px;height:38px}
+.login-card h1{font-size:2.5rem;line-height:1.3;color:#fff}
+.login-card h1 .name{color:var(--lav)}
+.login-card p{color:var(--muted);margin:8px 0 24px;font-size:1.02rem;line-height:1.9}
+.login-card input{
+  width:100%;padding:15px 18px;border-radius:16px;border:1.5px solid rgba(201,167,235,.55);
+  background:rgba(29,10,48,.55);color:#fff;font-family:'Tajawal',sans-serif;font-size:1.15rem;
+  text-align:center;outline:none;transition:.25s;
+}
+.login-card input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(229,138,192,.22)}
+.login-card input::placeholder{color:#b79ad9}
+.btn{
+  display:inline-block;border:none;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:800;
+  color:#fff;border-radius:999px;padding:15px 34px;font-size:1.08rem;transition:.25s;
+  background:linear-gradient(120deg,var(--violet2),var(--rose));
+  box-shadow:0 14px 32px rgba(160,60,170,.45);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(180,70,180,.55)}
+.btn:active{transform:translateY(0)}
+.login-card .btn{width:100%;margin-top:16px}
+.hint{margin-top:16px;font-size:.92rem;color:#b79ad9}
+.err{display:none;margin-top:14px;color:#ffb3d1;font-weight:700}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(9px)}40%{transform:translateX(-9px)}60%{transform:translateX(6px)}80%{transform:translateX(-6px)}}
+/* ---------- app ---------- */
+#app{display:none}
+#app.show{display:block;animation:fadeUp .8s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+nav.tabs{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 30px;
+  position:sticky;top:12px;z-index:5;
+}
+nav.tabs button{
+  font-family:'Tajawal',sans-serif;font-weight:800;font-size:.98rem;cursor:pointer;
+  padding:11px 22px;border-radius:999px;color:var(--lilac);
+  background:rgba(42,16,66,.72);border:1px solid rgba(201,167,235,.5);backdrop-filter:blur(10px);transition:.25s;
+}
+nav.tabs button.active{background:linear-gradient(120deg,var(--violet2),var(--rose));color:#fff;border-color:transparent}
+.page{display:none}
+.page.active{display:block;animation:fadeUp .55s ease both}
+/* hero */
+.hero{text-align:center}
+.photo-frame{
+  position:relative;width:min(340px,82vw);margin:8px auto 0;
+  border-radius:190px 190px 28px 28px;padding:10px;
+  background:linear-gradient(165deg,var(--gold),var(--violet2) 45%,var(--rose));
+  box-shadow:0 34px 70px rgba(0,0,0,.5);
+}
+.photo-frame img{width:100%;display:block;border-radius:182px 182px 20px 20px;aspect-ratio:820/1457;object-fit:cover}
+.photo-frame .corner{position:absolute;width:74px;height:74px;z-index:2}
+.photo-frame .c1{top:-16px;inset-inline-start:-22px;transform:rotate(-18deg)}
+.photo-frame .c2{bottom:-14px;inset-inline-end:-20px;transform:rotate(24deg)}
+.hero h1{font-size:3.4rem;margin-top:26px;color:#fff;line-height:1.25}
+.hero h1 .name{background:linear-gradient(120deg,var(--lav),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:'Amiri',serif;font-size:1.35rem;color:var(--lilac);line-height:2;max-width:560px;margin:6px auto 0}
+.divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:34px auto 8px;max-width:420px}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(201,167,235,.7),transparent)}
+.divider svg{width:30px;height:30px}
+h2.sec{font-size:2rem;text-align:center;color:#fff;margin:14px 0 6px}
+p.sec-sub{text-align:center;color:var(--muted);margin-bottom:22px;line-height:1.9}
+/* slides */
+.slider{position:relative;max-width:640px;margin:0 auto}
+.slide-card{
+  min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  text-align:center;padding:36px 34px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  border:1px solid rgba(201,167,235,.45);backdrop-filter:blur(12px);
+  box-shadow:0 24px 55px rgba(0,0,0,.4);
+}
+.slide-card svg{width:46px;height:46px}
+.slide-text{font-family:'Amiri',serif;font-size:1.55rem;line-height:2.05;color:#fff;transition:opacity .35s,transform .35s}
+.slide-text.out{opacity:0;transform:translateY(10px)}
+.slide-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.arrow{
+  width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.25rem;color:#fff;
+  background:rgba(139,70,199,.35);border:1px solid rgba(201,167,235,.6);transition:.25s;
+}
+.arrow:hover{background:var(--violet2)}
+.dots{display:flex;gap:8px}
+.dots span{width:10px;height:10px;border-radius:50%;background:rgba(201,167,235,.4);cursor:pointer;transition:.25s}
+.dots span.on{background:var(--pink);transform:scale(1.35)}
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.card{
+  padding:26px 22px;border-radius:22px;text-align:center;
+  background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid rgba(201,167,235,.38);transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(229,138,192,.7);box-shadow:0 20px 42px rgba(0,0,0,.4)}
+.card svg{width:52px;height:52px;margin-bottom:10px}
+.card h3{font-family:'Aref Ruqaa',serif;font-size:1.35rem;color:#fff;margin-bottom:8px}
+.card p{font-family:'Amiri',serif;font-size:1.18rem;line-height:1.95;color:var(--lilac)}
+.center{text-align:center;margin-top:36px}
+/* poems */
+.poem-card{
+  max-width:640px;margin:0 auto 18px;padding:32px 28px;border-radius:24px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid rgba(201,167,235,.42);
+}
+.poem-card h3{font-family:'Aref Ruqaa',serif;font-size:1.6rem;color:var(--lav);margin-bottom:14px}
+.poem-card .verses{font-family:'Amiri',serif;font-size:1.38rem;line-height:2.25;color:#fff;white-space:pre-line}
+.poem-card svg{width:40px;height:40px;margin-bottom:6px}
+/* last page */
+.bloom{text-align:center;padding-top:10px}
+.big-rose{width:min(230px,60vw);height:auto;cursor:pointer;transition:transform .35s;filter:drop-shadow(0 22px 40px rgba(160,60,170,.5))}
+.big-rose:hover{transform:scale(1.05) rotate(-2deg)}
+.big-rose.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.16) rotate(3deg)}100%{transform:scale(1)}}
+.bloom .tap{color:var(--muted);margin-top:8px}
+.bloom-msg{font-family:'Amiri',serif;font-size:1.6rem;line-height:2.1;color:#fff;max-width:560px;margin:22px auto 0;min-height:110px;transition:opacity .3s}
+.final{
+  max-width:640px;margin:34px auto 0;padding:34px 30px;border-radius:26px;text-align:center;
+  background:linear-gradient(160deg,rgba(201,79,140,.22),rgba(109,40,168,.25));
+  border:1px solid rgba(232,195,122,.55);
+}
+.final h3{font-family:'Aref Ruqaa',serif;font-size:1.8rem;color:#fff;margin-bottom:12px}
+.final p{font-family:'Amiri',serif;font-size:1.35rem;line-height:2.15;color:var(--lilac)}
+footer{text-align:center;color:#a98cc9;margin-top:48px;font-size:.95rem;line-height:2}
+@media(max-width:560px){
+  .hero h1{font-size:2.6rem}
+  .slide-text{font-size:1.32rem}
+  .poem-card .verses{font-size:1.22rem}
+  nav.tabs button{padding:10px 15px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- وردة مرسومة: تُستخدم بكل الألوان -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="rose" viewBox="0 0 100 100">
+    <path d="M50 88 C46 74 46 62 50 50 C54 62 54 74 50 88Z" fill="#3f7d4e"/>
+    <path d="M50 76 C38 72 30 62 29 50 C41 52 49 62 50 76Z" fill="#4c945e"/>
+    <path d="M50 76 C62 72 70 62 71 50 C59 52 51 62 50 76Z" fill="#356b42"/>
+    <g fill="currentColor">
+      <path d="M50 8 C63 8 74 18 74 31 C74 46 63 56 50 56 C37 56 26 46 26 31 C26 18 37 8 50 8Z" opacity=".55"/>
+      <path d="M50 15 C60 15 67 22 67 31 C67 41 60 48 50 48 C40 48 33 41 33 31 C33 22 40 15 50 15Z" opacity=".75"/>
+      <path d="M50 22 C56 22 60 26 60 31 C60 37 56 41 50 41 C44 41 40 37 40 31 C40 26 44 22 50 22Z"/>
+    </g>
+    <path d="M43 30 C45 25 51 23 55 26 C58 29 57 35 53 37 C49 39 44 36 43 30Z" fill="#ffffff" opacity=".35"/>
+  </symbol>
+</svg>
+
+<div id="petals"></div>
+
+<div class="wrap">
+
+  <!-- ===== تسجيل الدخول ===== -->
+  <section id="login">
+    <div class="login-card" id="loginCard">
+      <div class="roses-row">
+        <svg style="color:#e58ac0"><use href="#rose"/></svg>
+        <svg style="color:#a55eea"><use href="#rose"/></svg>
+        <svg style="color:#f3e9ff"><use href="#rose"/></svg>
+        <svg style="color:#c94f8c"><use href="#rose"/></svg>
+        <svg style="color:#8b46c7"><use href="#rose"/></svg>
+      </div>
+      <h1>صفحة صغيرة<br>لـ<span class="name">دودي</span></h1>
+      <p>ورا الباب دا ورد بنفسجي وكلام جميل،<br>اتعمل خصيصاً ليك إنتِ.</p>
+      <input type="password" id="pass" placeholder="كلمة السر" autocomplete="off">
+      <button class="btn" id="enterBtn">افتحي الباب 🌸</button>
+      <div class="err" id="err">الكلمة دي ما هي... جرّبي تاني يا وردة</div>
+      <div class="hint">تلميح صغير: كلمة السر قريبة منك شديد...</div>
+    </div>
+  </section>
+
+  <!-- ===== الموقع ===== -->
+  <main id="app">
+    <nav class="tabs">
+      <button data-page="p1" class="active">الصفحة الأولى</button>
+      <button data-page="p2">أشعار وغزل</button>
+      <button data-page="p3">وردة أخيرة</button>
+    </nav>
+
+    <!-- الصفحة الأولى -->
+    <section class="page active" id="p1">
+      <div class="hero">
+        <div class="photo-frame">
+          <svg class="corner c1" style="color:#a55eea"><use href="#rose"/></svg>
+          <svg class="corner c2" style="color:#e58ac0"><use href="#rose"/></svg>
+          <img id="dodyPhoto" alt="دودي">
+        </div>
+        <h1>يا <span class="name">دودي</span></h1>
+        <p class="sub">في ناس حضورهم عادي، وفي ناس حضورهم ورد...<br>وإنتِ من النوع البخلي المكان كله يبتسم.</p>
+      </div>
+
+      <div class="divider"><svg style="color:#a55eea"><use href="#rose"/></svg></div>
+      <h2 class="sec">جُمل ليك</h2>
+      <p class="sec-sub">شرائح صغيرة، كل واحدة فيها كلمة تشبهك</p>
+
+      <div class="slider">
+        <div class="slide-card">
+          <svg id="slideRose" style="color:#a55eea"><use href="#rose"/></svg>
+          <div class="slide-text" id="slideText"></div>
+        </div>
+        <div class="slide-nav">
+          <button class="arrow" id="nextSlide" aria-label="التالي">‹</button>
+          <div class="dots" id="dots"></div>
+          <button class="arrow" id="prevSlide" aria-label="السابق">›</button>
+        </div>
+      </div>
+
+      <div class="divider"><svg style="color:#e58ac0"><use href="#rose"/></svg></div>
+      <h2 class="sec">باقة ورد</h2>
+      <p class="sec-sub">كل وردة بلونها، وكل لون عنده كلمة يقولها ليك</p>
+
+      <div class="grid">
+        <div class="card"><svg style="color:#a55eea"><use href="#rose"/></svg>
+          <h3>البنفسجية</h3><p>رقيقة وهادية، زي حضورك تماماً... ما بتعمل ضجة، بس بتخلي كل شي حولها أجمل.</p></div>
+        <div class="card"><svg style="color:#e58ac0"><use href="#rose"/></svg>
+          <h3>الوردية</h3><p>لون الفرح الخفيف، زي ضحكتك لما تجي من غير موعد وتغيّر مزاج اليوم كله.</p></div>
+        <div class="card"><svg style="color:#f3e9ff"><use href="#rose"/></svg>
+          <h3>البيضاء</h3><p>نقاء وصفاء، تشبه قلبك الأبيض وكلامك الطيب مع كل الناس.</p></div>
+        <div class="card"><svg style="color:#c94f8c"><use href="#rose"/></svg>
+          <h3>الحمراء</h3><p>جريئة وملفتة، زي إطلالتك... أول ما تدخلي، العيون كلها بتلتفت.</p></div>
+        <div class="card"><svg style="color:#e8c37a"><use href="#rose"/></svg>
+          <h3>الصفراء</h3><p>شمس صغيرة في يدك، دفء ونور... زي كلامك البيدفي القلب في الأيام الباردة.</p></div>
+        <div class="card"><svg style="color:#f2994a"><use href="#rose"/></svg>
+          <h3>البرتقالية</h3><p>طاقة وحيوية، زي روحك المرحة البتخلي القعدة معاك ما بتتنسي.</p></div>
+      </div>
+
+      <div class="center">
+        <button class="btn" data-goto="p2">تعالي شوفي الأشعار والغزل ←</button>
+      </div>
+    </section>
+
+    <!-- صفحة الأشعار -->
+    <section class="page" id="p2">
+      <h2 class="sec">أشعار وغزل</h2>
+      <p class="sec-sub">أبيات اتكتبت على مهل، عشان تليق بيك يا دودي</p>
+
+      <div class="slider" style="margin-bottom:30px">
+        <div class="slide-card">
+          <svg id="poemRose" style="color:#e58ac0"><use href="#rose"/></svg>
+          <div class="slide-text" id="poemSlideText"></div>
+        </div>
+        <div class="slide-nav">
+          <button class="arrow" id="nextPoem" aria-label="التالي">‹</button>
+          <div class="dots" id="poemDots"></div>
+          <button class="arrow" id="prevPoem" aria-label="السابق">›</button>
+        </div>
+      </div>
+
+      <div id="poemsList"></div>
+
+      <div class="center">
+        <button class="btn" data-goto="p3">لسه في وردة أخيرة ليك ←</button>
+      </div>
+    </section>
+
+    <!-- الوردة الأخيرة -->
+    <section class="page" id="p3">
+      <div class="bloom">
+        <h2 class="sec">وردة أخيرة</h2>
+        <p class="sec-sub">كل ما تضغطي على الوردة، حتقول ليك كلمة جديدة</p>
+        <svg class="big-rose" id="bigRose" style="color:#a55eea"><use href="#rose"/></svg>
+        <div class="tap">اضغطي عليها يا دودي</div>
+        <div class="bloom-msg" id="bloomMsg">الوردة دي مستنياك من زمان...</div>
+      </div>
+
+      <div class="final">
+        <h3>كلمة أخيرة</h3>
+        <p>يا دودي، الصفحة دي صغيرة، بس الكلام الفيها صادق.<br>
+        خليك دايماً زي الورد البنفسجي: هادية، رقيقة،<br>
+        وحضورك بيخلي الدنيا أجمل من غير ما تتكلمي.</p>
+      </div>
+
+      <div class="center">
+        <button class="btn" data-goto="p1">ارجعي للبداية</button>
+      </div>
+    </section>
+
+    <footer>
+      اتعملت خصيصاً لدودي 🌸<br>
+      ورد بنفسجي وكلام جميل، وبس.
+    </footer>
+  </main>
+</div>
+
+<script src="photo.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* بتلات متساقطة */
+  var colors=["#a55eea","#c9a7eb","#e58ac0","#8b46c7","#f3e9ff","#c94f8c"];
+  var petals=document.getElementById("petals");
+  for(var i=0;i<26;i++){
+    var p=document.createElement("div");
+    p.className="petal";
+    var s=10+Math.random()*16;
+    p.style.width=s+"px"; p.style.height=s+"px";
+    p.style.left=(Math.random()*100)+"vw";
+    p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(9+Math.random()*10)+"s";
+    p.style.animationDelay=(-Math.random()*14)+"s";
+    petals.appendChild(p);
+  }
+
+  /* الصورة */
+  if(window.DODY_PHOTO) document.getElementById("dodyPhoto").src=window.DODY_PHOTO;
+
+  /* تسجيل الدخول */
+  var pass=document.getElementById("pass"),
+      err=document.getElementById("err"),
+      card=document.getElementById("loginCard");
+  function tryEnter(){
+    if(pass.value.trim()==="دودي"){
+      document.getElementById("login").style.display="none";
+      document.getElementById("app").classList.add("show");
+      window.scrollTo(0,0);
+    }else{
+      err.style.display="block";
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      pass.select();
+    }
+  }
+  document.getElementById("enterBtn").addEventListener("click",tryEnter);
+  pass.addEventListener("keydown",function(e){ if(e.key==="Enter") tryEnter(); });
+
+  /* التنقل بين الصفحات */
+  var tabs=document.querySelectorAll("nav.tabs button");
+  function gotoPage(id){
+    document.querySelectorAll(".page").forEach(function(pg){ pg.classList.toggle("active",pg.id===id); });
+    tabs.forEach(function(t){ t.classList.toggle("active",t.dataset.page===id); });
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  tabs.forEach(function(t){ t.addEventListener("click",function(){ gotoPage(t.dataset.page); }); });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click",function(){ gotoPage(b.dataset.goto); });
+  });
+
+  /* شرائح الجمل */
+  var slides=[
+    {c:"#a55eea",t:"في حضورك، للأيام طعم تاني... كأن الدنيا بتبتسم قبل ما تتكلمي."},
+    {c:"#e58ac0",t:"ابتسامتك ما مجرد ابتسامة، دي صباح صغير بيفتح في وش التعب."},
+    {c:"#c9a7eb",t:"يا دودي، في ناس وجودهم عادي... وإنتِ وجودك بيخلي المكان أجمل."},
+    {c:"#8b46c7",t:"عيونك فيها هدوء المساء، وكلامك فيه دفء الشمس أول ما تطلع."},
+    {c:"#c94f8c",t:"لو الورد بيختار لونه بنفسه، كان اختار البنفسج عشان يشبه رقتك."},
+    {c:"#f3e9ff",t:"كل مرة تضحكي، بحس إن الدنيا لسه بخير... ولسه فيها جمال يستاهل يتشاف."}
+  ];
+  function makeSlider(items,textEl,roseEl,dotsEl,prevBtn,nextBtn,autoMs){
+    var idx=0,timer=null;
+    items.forEach(function(_,i){
+      var d=document.createElement("span");
+      d.addEventListener("click",function(){ show(i); restart(); });
+      dotsEl.appendChild(d);
+    });
+    function render(){
+      textEl.textContent=items[idx].t;
+      roseEl.style.color=items[idx].c;
+      Array.prototype.forEach.call(dotsEl.children,function(d,i){ d.classList.toggle("on",i===idx); });
+    }
+    function show(i){
+      idx=(i+items.length)%items.length;
+      textEl.classList.add("out");
+      setTimeout(function(){ render(); textEl.classList.remove("out"); },320);
+    }
+    function restart(){ clearInterval(timer); timer=setInterval(function(){ show(idx+1); },autoMs); }
+    prevBtn.addEventListener("click",function(){ show(idx-1); restart(); });
+    nextBtn.addEventListener("click",function(){ show(idx+1); restart(); });
+    render(); restart();
+  }
+  makeSlider(slides,
+    document.getElementById("slideText"),document.getElementById("slideRose"),
+    document.getElementById("dots"),document.getElementById("prevSlide"),
+    document.getElementById("nextSlide"),5200);
+
+  /* الأشعار */
+  var poems=[
+    {title:"يا وردة البنفسج",c:"#a55eea",verses:
+"يا وردةً في لونها سرُّ المساءْ\nتمشينَ فيخجلُ من خطاكِ الضياءْ\nفي وجهكِ الصبحُ الجميلُ تبسّما\nوبضحكتكِ يصفو الزمانُ ويهنأُ"},
+    {title:"نور الصباح",c:"#e8c37a",verses:
+"يا دودي يا نورَ الصباحِ إذا أتى\nضحكتُكِ بلسمُ كلِّ قلبٍ قد شكا\nما مرّ طيفُكِ في مكانٍ مرةً\nإلا وصارَ المكانُ أجملَ مُلتقا"},
+    {title:"عيونك مساء",c:"#8b46c7",verses:
+"عيونُكِ مساءٌ هادئٌ وسكونْ\nوفيها من الأسرارِ ما لا يكونْ\nإذا نظرتِ، ضاعَ الكلامُ من فمي\nوصارَ الصمتُ أبلغَ ما يقولُ العيونْ"},
+    {title:"حضورك ورد",c:"#e58ac0",verses:
+"حضورُكِ وردٌ في دروبِ العابرينْ\nورائحةُ الياسمينِ في كلِّ حينْ\nتمشينَ فيتبعُكِ الربيعُ بخطوهِ\nوتزهرُ من حولِكِ أجملُ السنينْ"}
+  ];
+  makeSlider(poems.map(function(p){ return {c:p.c,t:p.verses.split("\n").slice(0,2).join("\n")}; }),
+    document.getElementById("poemSlideText"),document.getElementById("poemRose"),
+    document.getElementById("poemDots"),document.getElementById("prevPoem"),
+    document.getElementById("nextPoem"),6500);
+  document.getElementById("poemSlideText").style.whiteSpace="pre-line";
+
+  var list=document.getElementById("poemsList");
+  poems.forEach(function(p){
+    var div=document.createElement("div");
+    div.className="poem-card";
+    div.innerHTML='<svg style="color:'+p.c+'"><use href="#rose"/></svg><h3></h3><div class="verses"></div>';
+    div.querySelector("h3").textContent=p.title;
+    div.querySelector(".verses").textContent=p.verses;
+    list.appendChild(div);
+  });
+
+  /* الوردة الأخيرة */
+  var bloomMsgs=[
+    "إنتِ أجمل من كل الورد الفي الصفحة دي.",
+    "ضحكتك دي كنز، حافظي عليها يا دودي.",
+    "في عيونك هدوء بيطمن القلب.",
+    "حضورك بيخلي أي مكان يبقى أجمل مكان.",
+    "يا وردة البنفسج، خليك دايماً مزهرة.",
+    "كلامك الطيب بيصل القلب قبل الأذن.",
+    "إنتِ النوع البخلي الناس تبتسم من غير سبب.",
+    "الدنيا محتاجة ناس زيك أكتر يا دودي."
+  ];
+  var bloomColors=["#a55eea","#e58ac0","#c94f8c","#f3e9ff","#e8c37a","#8b46c7","#f2994a","#c9a7eb"];
+  var bi=0, bigRose=document.getElementById("bigRose"), bloomMsg=document.getElementById("bloomMsg");
+  bigRose.addEventListener("click",function(){
+    bloomMsg.style.opacity=0;
+    setTimeout(function(){
+      bloomMsg.textContent=bloomMsgs[bi%bloomMsgs.length];
+      bigRose.style.color=bloomColors[bi%bloomColors.length];
+      bi++; bloomMsg.style.opacity=1;
+    },260);
+    bigRose.classList.remove("pop"); void bigRose.getBoundingClientRect(); bigRose.classList.add("pop");
+  });
+})();
+</script>
+</body>
+</html>
